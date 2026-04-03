@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TrailNotes",
+  "version": "0.1.0",
+  "description": "Turn browsing into structured learning trails with context-aware captures.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_title": "TrailNotes",
+    "default_popup": "src/popup/popup.html"
+  },
+  "chrome_url_overrides": {
+    "newtab": "src/newtab/newtab.html"
+  }
+}

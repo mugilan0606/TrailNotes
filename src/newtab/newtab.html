@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrailNotes</title>
+    <link rel="stylesheet" href="./newtab.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="hero">
+        <div>
+          <h1>TrailNotes</h1>
+          <p>Your learning trail, not just saved fragments.</p>
+        </div>
+        <button id="refreshBtn" class="ghost-btn">Refresh</button>
+      </header>
+      <section class="workflow-toolbar">
+        <p id="workflowStatus" class="workflow-status">Current workflow: latest session</p>
+        <div class="workflow-toolbar__actions">
+          <button id="favoritesToggleBtn" class="ghost-btn">Favorites</button>
+          <button id="editRulesBtn" class="ghost-btn">URL rules</button>
+          <button id="recordingToggleBtn" class="ghost-btn">Stop recording</button>
+          <button id="startNewSessionBtn" class="ghost-btn">Start new session</button>
+          <button id="backToLatestBtn" class="ghost-btn" hidden>Back to latest workflow</button>
+        </div>
+      </section>
+      <section id="favoritesDropdownWrap" class="favorites-wrap" hidden>
+        <label for="favoritesSelect" class="favorites-label">Favorite workflows</label>
+        <select id="favoritesSelect" class="favorites-select">
+          <option value="">Select a favorite workflow</option>
+        </select>
+      </section>
+
+      <main class="grid">
+        <section class="panel" id="overviewPanel">
+          <h2>Path Graph (Current Workflow)</h2>
+          <div id="overviewContent" class="overview"></div>
+        </section>
+
+        <section class="panel" id="takeawaysPanel">
+          <h2>Key Takeaways</h2>
+          <ul id="takeawaysList" class="list"></ul>
+        </section>
+
+        <section class="panel panel--full" id="groupingPanel">
+          <div class="panel__header">
+            <h2>Interactive Grouping</h2>
+            <span class="muted">Combine multiple captures into concept groups</span>
+          </div>
+          <div class="grouping-layout">
+            <div>
+              <div class="grouping-controls">
+                <input
+                  id="groupNameInput"
+                  class="text-input"
+                  type="text"
+                  placeholder="Group name (e.g. Authentication concepts)"
+                />
+                <button id="createGroupBtn" class="btn btn--accent">Create group from selected</button>
+              </div>
+              <div id="captureSelectList" class="capture-select-list"></div>
+            </div>
+            <div>
+              <h3 class="subheading">Groups in current workflow</h3>
+              <div id="groupsList" class="groups-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--full" id="historyPanel">
+          <div class="panel__header">
+            <h2>History</h2>
+            <span id="historyMeta" class="muted"></span>
+          </div>
+          <div id="historyContent" class="history"></div>
+        </section>
+      </main>
+    </div>
+    <script src="./newtab.js"></script>
+  </body>
+</html>

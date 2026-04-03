@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrailNotes</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <h1>TrailNotes</h1>
+        <p>Capture context, not just content.</p>
+      </header>
+
+      <section class="card actions">
+        <button id="captureSelectionBtn" class="btn btn--primary">Save selected text</button>
+        <button id="captureScreenshotBtn" class="btn btn--secondary">Capture screenshot</button>
+        <button id="captureRegionBtn" class="btn btn--secondary">Capture selected area</button>
+        <p id="statusText" class="status">Ready.</p>
+      </section>
+
+      <section class="card summary">
+        <div class="summary__row">
+          <span>Sessions</span>
+          <strong id="sessionCount">0</strong>
+        </div>
+        <div class="summary__row">
+          <span>Current session captures</span>
+          <strong id="captureCount">0</strong>
+        </div>
+      </section>
+
+      <section class="card recent">
+        <h2>Recent captures</h2>
+        <ul id="recentList" class="recent__list"></ul>
+      </section>
+    </main>
+    <script src="./popup.js"></script>
+  </body>
+</html>
